@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Revisión web Rols 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap">
+<style>
+/* Layout: cabecera con el resumen, lista de páginas con estado, y un comparador maqueta | Vercel. */
+:root {
+  --bg: #fbfaf8; --fg: #2b2d2e; --muted: #77797a; --line: #e4e0da; --panel: #f3eee8;
+  --igual: #4f7a5a; --cambia: #a06a2c; --falta: #a5342f;
+  --display: "League Spartan", "Helvetica Neue", Arial, sans-serif;
+  --body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1d1e1f; --fg: #ece9e4; --muted: #a4a19c; --line: #3a3a3a; --panel: #2a2826;
+  --igual: #8fbf9a; --cambia: #e0a868; --falta: #ec8a84; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1d1e1f; --fg: #ece9e4; --muted: #a4a19c; --line: #3a3a3a; --panel: #2a2826;
+  --igual: #8fbf9a; --cambia: #e0a868; --falta: #ec8a84; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-weight: 300; font-size: 14px; line-height: 1.65 }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 48px 80px }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; letter-spacing: -0.015em; text-wrap: balance; margin: 0 }
+h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.05 }
+h2 { font-size: 1.6rem; margin-top: 64px }
+.kicker { font-family: var(--body); font-size: 10.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted) }
+.lead { max-width: 64ch; margin-top: 14px; font-size: 15px; color: var(--muted) }
+a { color: inherit }
+.puntos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 24px; padding: 0; list-style: none }
+.puntos li { background: var(--panel); border-radius: 12px; padding: 18px 20px }
+.puntos b { display: block; font-family: var(--display); font-weight: 400; font-size: 16px; margin-bottom: 4px }
+.cifras { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px }
+.cifras div { min-width: 120px } .cifras strong { display: block; font-family: var(--display); font-weight: 300; font-size: 2.2rem; line-height: 1 }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; min-width: 760px }
+.tabla { overflow-x: auto }
+th { text-align: left; font-weight: 500; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line) }
+td { vertical-align: top; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line) }
+td.n { font-family: var(--display); font-size: 15px; font-weight: 400; white-space: nowrap }
+.chip { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 999px; padding: 2px 10px; border: 1px solid currentColor; white-space: nowrap }
+.igual { color: var(--igual) } .cambia { color: var(--cambia) } .falta { color: var(--falta) }
+.enl a { display: block; font-size: 12.5px; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; width: fit-content }
+.enl a:hover { color: var(--fg); border-color: var(--line) }
+button.ver { font: inherit; font-size: 12px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; cursor: pointer; color: var(--fg) }
+button.ver:hover, button.ver:focus-visible { border-color: var(--fg); outline: none }
+.comparador { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 24px }
+.comparador .cab { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between }
+select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); max-width: 100% }
+.lado { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px }
+.lado figure { margin: 0; min-width: 0 }
+.lado figcaption { font-size: 10.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px }
+.lado .marco { max-height: 80vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff }
+.lado img { display: block; width: 100%; height: auto }
+.vacio { padding: 48px 16px; text-align: center; color: var(--muted) }
+.nota { font-size: 13px; max-width: 70ch }
+ul.sueltas { padding-left: 18px } ul.sueltas li { margin: 4px 0 }
+.indice { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 18px }
+.indice a { font-size: 12px; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; display: inline-flex; gap: 6px; align-items: center }
+.indice a:hover { border-color: var(--fg) }
+.indice i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block }
+.pag { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 16px }
+.pag .cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px }
+.pag h3 { font-size: 1.45rem }
+.pag .enl { display: flex; gap: 14px; margin-left: auto }
+.pag .lado .marco { max-height: 560px }
+.cambios { margin-top: 18px; padding-left: 18px; max-width: 80ch }
+.cambios li { margin: 5px 0 }
+.cambios.vacio-lista { list-style: none; padding-left: 0; color: var(--muted) }
+h3.sub { font-size: 1.15rem; margin-top: 34px }
+.ctx { padding-left: 18px; max-width: 86ch } .ctx li { margin: 7px 0 }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; background: var(--panel); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere }
+.tareas { display: grid; gap: 14px; margin-top: 14px }
+.tarea { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0 }
+.tarea .t { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline }
+.tarea h4 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 17px }
+.prio { font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; border-radius: 999px; padding: 2px 9px; border: 1px solid currentColor }
+.prio.alta { color: var(--falta) } .prio.media { color: var(--cambia) } .prio.baja { color: var(--muted) }
+.tarea .pags { font-size: 12px; color: var(--muted) }
+.tarea dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 16px; margin: 12px 0 0 }
+.tarea dt { font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px }
+.tarea dd { margin: 0; min-width: 0 }
+@media (max-width: 640px) { .tarea dl { grid-template-columns: 1fr } .tarea dt { padding-top: 8px } }
+@media (max-width: 640px) { .lado { grid-template-columns: 1fr } .pag .enl { margin-left: 0 } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <p class="kicker">30 de noviembre de 2026</p>
+  <h1>Revisión de la web: maqueta y Vercel</h1>
+  <p class="lead">Las páginas hechas en la maqueta (alinarols.github.io/rols-home-2026) comparadas con su versión en la web de desarrollo de Vercel (rols-web-2026.vercel.app), que monta Javier. Para cada una: si ya está en Vercel, si ha cambiado algo y las dos capturas a la vez.</p>
+
+  <div class="cifras">
+    <div><strong>36</strong><span class="kicker">páginas revisadas</span></div>
+    <div><strong>34</strong><span class="kicker">ya en Vercel</span></div>
+    <div><strong>2</strong><span class="kicker">faltan en Vercel</span></div>
+  </div>
+
+  <h2>Diferencias de diseño que importan</h2>
+  <p class="nota">Sin contar el orden de los productos ni los precios, que dependen de cómo se configure Shopify.</p>
+  <ul class="puntos">
+    <li><b>Estancias sin foto y sin filtrar</b>En salón, comedor, dormitorio, pasillo y terraza falta la foto de la estancia junto al título. Además, todas dicen «180 referencias» y enseñan las mismas alfombras: parece que el filtro por estancia no se aplica (en la maqueta son 216, 126, 192…).</li>
+    <li><b>Vuelven los «N referencias»</b>Las fichas de tipología, color y estancia de arriba llevan otra vez «82 referencias», «71 referencias»… que quitaste («no me encanta»). También cambia el orden de las tipologías.</li>
+    <li><b>Sin la línea de sección</b>En tipologías, colores y estancias falta la línea pequeña encima del título, «Alfombras a medida / Alfombras de lana», que dice en qué sección estás y lleva de vuelta al listado.</li>
+    <li><b>Ficha de producto más pobre</b>Palma Nomad: 6 fotos en vez de 8, «Solicitar muestra» como enlace y no botón, 2 acordeones en vez de 4, sin el bloque «Colección Palma Nomad» y sin el botón de Rols Pro en «¿Eres profesional?».</li>
+    <li><b>Colecciones Strata y Luna incompletas</b>Strata: otra foto de portada, sin el bloque de Wallace &amp; Sewell con retrato y premios, y faltan las alfombras 01 y 03. Luna: falta Titanium y el bloque «Galería de la colección».</li>
+    <li><b>Lo que está igual</b>Sectores, alfombras personalizadas, catálogos, materiales de marketing, interioristas y diseñadores están prácticamente idénticos. Solo cambian detalles: flechas en círculo, la línea de sección «Asesoramiento para proyectos», los logos de tiendas sin cuadrito gris…</li>
+  </ul>
+
+  <h2>Para el programador</h2>
+  <p class="nota">Esta parte es para quien pase los cambios a la web de Vercel. Cada tarea dice qué debería quedar, qué hay ahora, dónde está hecho en el código de la maqueta y cómo comprobar que está bien.</p>
+
+  <h3 class="sub">Contexto</h3>
+  <ul class="ctx">
+    <li><b>Maqueta (referencia):</b> <a href="https://alinarols.github.io/rols-home-2026/" target="_blank" rel="noreferrer">alinarols.github.io/rols-home-2026</a>. Son capturas estáticas del código de abajo.</li>
+    <li><b>Código de la maqueta:</b> repositorio <code>AlinaRols/rols-web-2026-alina</code> (privado: pedir acceso a Alina), rama <code>mas-imagen</code>, último commit <code>24f9d5f</code> (23/11/2026). Es un fork de <code>ROLSCARPETS/rols-web-2026</code>; las rutas de la maqueta están en español (<code>src/app/[market]/(main)/alfombras</code>, <code>colecciones</code>, <code>proyectos-alfombras-moquetas</code>…).</li>
+    <li><b>Web de Vercel:</b> <a href="https://rols-web-2026.vercel.app" target="_blank" rel="noreferrer">rols-web-2026.vercel.app</a> (rama <code>main</code> de <code>ROLSCARPETS/rols-web-2026</code>, revisada el 30/11/2026, commit <code>b95fefe</code>).</li>
+    <li><b>Equivalencia de direcciones:</b> <code>/proyectos-alfombras-moquetas/&lt;sector&gt;</code> → <code>/asesoramiento-proyectos/&lt;sector&gt;</code> · <code>/alfombras/monocolor</code> → <code>/alfombras/lisas</code> · <code>/alfombras/aspecto-sisal</code> → <code>/alfombras/sisal</code> · <code>/alfombras/&lt;modelo&gt;-&lt;color&gt;</code> → <code>/productos/&lt;modelo&gt;-&lt;color&gt;</code>.</li>
+    <li><b>Fuera de esta lista:</b> el orden de los productos y los precios «desde». En la maqueta salen de rolscarpets.com y en Vercel de Shopify; se resolverán en Shopify (etiquetas y orden).</li>
+  </ul>
+
+  <h3 class="sub">Tareas</h3>
+  <div class="tareas" id="tareas"></div>
+
+  <h3 class="sub">Por decidir con Alina</h3>
+  <ul class="ctx">
+    <li><b>Índice de sectores.</b> En Vercel, <code>/asesoramiento-proyectos</code> es la landing de asesoramiento de Ana. En la maqueta es una lista de los 6 sectores con una foto que cambia cada 4 s y el nombre en negrita, más un bloque de contacto (<code>src/presentation/sectors/components/sectors-page.tsx</code>, variante «d»; animación con <code>@keyframes sector-foto</code> y <code>sector-nombre</code> en <code>src/app/globals.css</code>). Confirmar cuál se queda.</li>
+    <li><b>Hoteles.</b> En «Te lo ponemos fácil», Vercel cambia de fila «Directo de fábrica» y «Colaboramos con tu equipo de partners». La maqueta sigue el orden del array <code>seis</code> de <code>sector-corta.tsx</code>.</li>
+    <li><b>Residencial.</b> En proyectos, Vercel pone «Natalia Marchal – Piso luminoso en Tolosa» en lugar de «Carol Darós – Vivienda en Valencia» (<code>src/presentation/sectors/sector-pages.ts</code>, sector <code>residencial</code>).</li>
+  </ul>
+
+  <h3 class="sub">Diferencias que están bien</h3>
+  <ul class="ctx">
+    <li>El pie de Vercel añade «Guía de cuidados», «Configurar cookies» y Apple Pay / Google Pay.</li>
+    <li>Vercel corrige «Atenas», «Edimburgo» y «salas de juego». Pone un icono de descarga junto a «PDF» y flechas en círculo en anterior / siguiente de diseñadores.</li>
+    <li>La línea de sección de los sectores dice «Asesoramiento para proyectos / …».</li>
+  </ul>
+
+  <h2>Página a página</h2>
+  <p class="nota">Cada página con la versión original (la maqueta de GitHub) a la izquierda y la de Vercel a la derecha. Las capturas se pueden desplazar dentro de su recuadro. En todas, el pie de Vercel añade «Guía de cuidados», «Configurar cookies» y Apple Pay / Google Pay; no lo repito. En algunas capturas de la maqueta la barra de arriba sale encima del título: es un fallo de la captura, no de la página.</p>
+  <nav class="indice" id="indice" aria-label="Páginas"></nav>
+  <div id="paginas"></div>
+
+  <h2>Limpieza del enlace público</h2>
+  <p class="nota">En alinarols.github.io/rols-home-2026 quedan páginas de pruebas antiguas que ya no se usan. Se podrían borrar para que no las vea nadie por error:</p>
+  <ul class="sueltas">
+    <li>/anterior, /mas-imagen y /version-1 (versiones antiguas de la home)</li>
+    <li>/disenadores-editorial y las tres /disenadores/…/propuesta/d (propuestas de diseño descartadas)</li>
+    <li>/proyectos-alfombras-moquetas/hoteles/b1-centrado y /hoteles/corta (versiones de hoteles que ya sustituimos)</li>
+    <li>/alfombras/blancos y /alfombras/negros (duplicados de /blancas y /negras)</li>
+  </ul>
+
+  <h2>Tus otras webs en GitHub</h2>
+  <p class="nota">Funcionan todas (responden bien). No las he comparado con nada porque no tienen versión en Vercel:</p>
+  <ul class="sueltas">
+    <li><a href="https://alinarols.github.io/rols-emails/">rols-emails</a>: los correos de marketing de Rols</li>
+    <li><a href="https://alinarols.github.io/rols-strata-02-v2/">rols-strata-02-v2</a>: el prototipo de ficha de Strata 02</li>
+    <li><a href="https://alinarols.github.io/keepgreen-web/">keepgreen-web</a>, <a href="https://alinarols.github.io/Hertorufs-Home/">Hertorufs-Home</a>, <a href="https://alinarols.github.io/seguimiento-proyectos/">seguimiento-proyectos</a> y <a href="https://alinarols.github.io/Proyectos-version-alina/">Proyectos-version-alina</a></li>
+  </ul>
+</div>
+
+<script>
+const G = "https://alinarols.github.io/rols-home-2026", V = "https://rols-web-2026.vercel.app";
+// n, nombre, maqueta, vercel, estado (igual | cambia | falta), nota
+const P = [
+ ["01","Home","/","/","cambia","Best sellers en caja beige redondeada y sin el material debajo del nombre; enlace «Ver todas las alfombras». El carrusel empieza en el margen. El resto coincide."],
+ ["02","Todas las alfombras","/alfombras/","/alfombras","cambia","Las fichas de tipología llevan «N referencias» y otro orden (Aspecto sisal pasa al 5.º). Vercel pagina de 24 en 24. Los bloques editoriales (Marina, Aral, Kilt, Strata) y las tarjetas, iguales."],
+ ["03","Tipología · Lana","/alfombras/lana/","/alfombras/lana","cambia","Falta la línea de sección encima del título («Alfombras a medida / …»). Las fichas de tipología de arriba llevan «N referencias». Vercel pagina de 24 en 24."],
+ ["04","Tipología · Exterior","/alfombras/exterior/","/alfombras/exterior","cambia","Falta la línea de sección encima del título («Alfombras a medida / …»). Las fichas de tipología de arriba llevan «N referencias». Vercel pagina de 24 en 24."],
+ ["05","Tipología · Recicladas","/alfombras/recicladas/","/alfombras/recicladas","cambia","Falta la línea de sección encima del título («Alfombras a medida / …»). Las fichas de tipología de arriba llevan «N referencias». Vercel pagina de 24 en 24."],
+ ["06","Tipología · Monocolor","/alfombras/monocolor/","/alfombras/lisas","cambia","La dirección es /alfombras/lisas. Falta la línea de sección encima del título («Alfombras a medida / …»). Las fichas de arriba llevan «N referencias». Vercel pagina de 24 en 24."],
+ ["07","Tipología · Geométricas","/alfombras/geometricas/","/alfombras/geometricas","cambia","Las fichas de arriba llevan «N referencias». Vercel pagina de 24 en 24."],
+ ["08","Tipología · Aspecto sisal","/alfombras/aspecto-sisal/","/alfombras/sisal","cambia","La dirección es /alfombras/sisal. Las fichas de arriba llevan «N referencias». Vercel pagina de 24 en 24."],
+ ["09","Color · Beiges","/alfombras/beiges/","/alfombras/beiges","cambia","Falta la línea de sección encima del título («Alfombras a medida / …»). Los colores de arriba son tarjetas altas con «N referencias» en vez de píldoras de una línea. Vercel pagina de 24 en 24."],
+ ["10","Color · Grises","/alfombras/grises/","/alfombras/grises","cambia","Falta la línea de sección encima del título («Alfombras a medida / …»). Los colores de arriba son tarjetas altas con «N referencias». Vercel pagina de 24 en 24."],
+ ["11","Color · Azules","/alfombras/azules/","/alfombras/azules","cambia","Falta la línea de sección encima del título («Alfombras a medida / …»). Los colores de arriba son tarjetas altas con «N referencias»."],
+ ["12","Estancia · Salón","/alfombras/salon/","/alfombras/salon","cambia","Falta la foto del salón al lado del título. Falta la línea de sección encima del título («Alfombras a medida / …»). Todas las estancias dicen «180 referencias» y enseñan lo mismo: el filtro por estancia no parece aplicarse."],
+ ["13","Estancia · Pasillo","/alfombras/pasillo/","/alfombras/pasillo","cambia","Falta la foto del pasillo al lado del título. Falta la línea de sección encima del título («Alfombras a medida / …»). Enseña el mismo listado que Salón: no filtra por estancia."],
+ ["14","Estancia · Terraza","/alfombras/terraza/","/alfombras/terraza","cambia","Falta la foto de la terraza al lado del título. Falta la línea de sección encima del título («Alfombras a medida / …»). Enseña el mismo listado que Salón: no filtra por estancia."],
+ ["15","Ficha · Strata 01","/alfombras/strata-01/","/productos/strata-01","falta","No existe en Vercel (404). Tampoco Strata 03."],
+ ["16","Ficha · Palma Nomad Chalk","/alfombras/palma-nomad-chalk/","/productos/palma-nomad-chalk","cambia","6 fotos en vez de 8. «A medida / Entrega rápida» como pestañas. «Solicitar muestra» como enlace. 2 acordeones en vez de 4. Falta el bloque «Colección Palma Nomad». Pasaporte en tarjeta con 4 enlaces. «¿Eres profesional?» sin el botón de Rols Pro."],
+ ["17","Colecciones","/colecciones/","/colecciones","cambia","El filtro sale desplegado y sin el color; no pone «38 colecciones». Las tarjetas, iguales."],
+ ["18","Colección · Luna","/colecciones/luna/","/colecciones/luna","cambia","Otra foto de portada. Falta Titanium, el «Desde» de cada color y el bloque «Galería de la colección». Pasaporte con 4 enlaces en vez de 8."],
+ ["19","Colección · Strata","/colecciones/strata/","/colecciones/strata","cambia","Otra foto de portada y «Colección» en vez de «Rols Editions · by Wallace & Sewell». Faltan Strata 01 y 03, el texto de la colección y el bloque de Wallace & Sewell con retrato y premios. Añade «PET reciclado, de botellas a tejido»."],
+ ["20","Diseñadores","/disenadores/","/disenadores","cambia","Faltan los logos de premios (iF, Red Dot) bajo Strata. El resto, igual."],
+ ["21","Diseñador · Francesc Rifé","/disenadores/francesc-rife/","/disenadores/francesc-rife","igual","Igual. Los 5 colores de Aral bajan a 4+1 y las flechas de anterior / siguiente van en círculo."],
+ ["22","Diseñador · Wallace & Sewell","/disenadores/wallace-sewell/","/disenadores/wallace-sewell","cambia","Faltan Strata 01 y 03 en los colores. Las flechas de anterior / siguiente van en círculo."],
+ ["23","Diseñador · Altherr Désile Park","/disenadores/altherr-desile-park/","/disenadores/altherr-desile-park","igual","Igual (solo las flechas en círculo)."],
+ ["24","Interioristas","/interioristas/","/interioristas","igual","Sin cambios de diseño."],
+ ["25","Proyecto · Natalia Marchal","/proyectos/natalia-marchal/","/proyectos/natalia-marchal-piso-luminoso-en-tolosa","cambia","Sin «proyecto anterior / siguiente»: pone «Ver todos los proyectos». Tarjetas de alfombras algo más grandes."],
+ ["26","Sectores · índice","/proyectos-alfombras-moquetas/","/asesoramiento-proyectos","cambia","Es otra página: la landing de Ana (6 tarjetas de sector, muestras, «Cómo te ayudamos», proyectos), sin bloque de contacto."],
+ ["27","Sector · Residencial","/proyectos-alfombras-moquetas/residencial/","/asesoramiento-proyectos/residencial","igual","Igual. En proyectos, Natalia Marchal en vez de Carol Darós."],
+ ["28","Sector · Hoteles","/proyectos-alfombras-moquetas/hoteles/","/asesoramiento-proyectos/hoteles","igual","Igual. «Directo de fábrica» y «Colaboramos con tu equipo» cambiados de fila."],
+ ["29","Sector · Tiendas","/proyectos-alfombras-moquetas/tiendas/","/asesoramiento-proyectos/tiendas","cambia","Los logos van sin el cuadrito gris y las 5 tarjetas de proyectos son más pequeñas (como si fueran 6), con hueco a la derecha."],
+ ["30","Sector · Barcos y yates","/proyectos-alfombras-moquetas/barcos/","/asesoramiento-proyectos/barcos","igual","Sin cambios de diseño."],
+ ["31","Sector · Salas de juego","/proyectos-alfombras-moquetas/casinos/","/asesoramiento-proyectos/casinos","igual","Igual (icono de descarga junto a «PDF»)."],
+ ["32","Sector · Cines","/proyectos-alfombras-moquetas/cines/","/asesoramiento-proyectos/cines","igual","Sin cambios de diseño."],
+ ["33","Alfombras personalizadas","/alfombras-personalizadas/","/alfombras-personalizadas","igual","Sin cambios de diseño."],
+ ["34","Catálogos","/catalogos/","/catalogos","igual","Sin cambios de diseño."],
+ ["35","Materiales de marketing","/material-marketing/","/material-marketing","igual","Sin cambios de diseño."],
+ ["36","Academy","/academy/",null,"falta","No está en Vercel (/academy da 404)."]
+];
+const nombres = { igual: "Igual", cambia: "Con cambios", falta: "Falta en Vercel" };
+const caja = document.getElementById("paginas"), indice = document.getElementById("indice");
+P.forEach(([n, t, a, b, e, nota]) => {
+  const puntos = nota.split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚ«¿])/).map((x) => x.trim()).filter(Boolean);
+  const sec = document.createElement("section");
+  sec.className = "pag"; sec.id = "p" + n;
+  sec.innerHTML = `<div class="cab"><h3>${t}</h3><span class="chip ${e}">${nombres[e]}</span>
+      <span class="enl"><a href="${G}${a}" target="_blank" rel="noreferrer">Abrir original</a>${b ? `<a href="${V}${b}" target="_blank" rel="noreferrer">Abrir en Vercel</a>` : ""}</span></div>
+    <div class="lado">
+      <figure><figcaption>Versión original</figcaption><div class="marco"><img src="img/${n}-a.jpg" alt="${t}, versión original" loading="lazy"></div></figure>
+      <figure><figcaption>Versión Vercel</figcaption><div class="marco">${b ? `<img src="img/${n}-b.jpg" alt="${t}, versión Vercel" loading="lazy">` : `<p class="vacio">No está en Vercel.</p>`}</div></figure>
+    </div>
+    <p class="kicker" style="margin-top:18px">Cambios en Vercel</p>
+    <ul class="cambios">${puntos.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  caja.appendChild(sec);
+  const l = document.createElement("a"); l.href = "#p" + n; l.className = e; l.innerHTML = `<i aria-hidden="true"></i><span style="color:var(--fg)">${t}</span>`; indice.appendChild(l);
+});
+
+const T = [
+ ["alta","Filtrar por estancia y respetar su orden","Salón, Comedor, Dormitorio, Pasillo, Terraza",
+  "Cada estancia enseña solo sus alfombras, en el orden que eligió Alina. Salón 216 fichas, empieza por Manuela. Comedor 126, empieza por Maya Lineage. Dormitorio 216, empieza por Paradise. Pasillo 192, empieza por Terra Sahara y las demás Terra. Terraza 92, empieza por Aral.",
+  "Las cinco dicen «180 referencias» y enseñan el mismo listado (Marina primero): el filtro por estancia no se aplica.",
+  "<code>src/presentation/rugs/rug-rooms.ts</code>: la función <code>estancia(lista, fuera)</code> genera <code>orden</code> (colecciones en el orden de Alina; las que no nombra van detrás) y <code>products</code> (sin las tachadas). Ordenación en <code>src/presentation/rugs/components/rugs-page.tsx</code>, líneas 139-146.",
+  "El número de cada estancia coincide con el de arriba y la primera fila empieza por la colección indicada. Si se hace en Shopify, con etiquetas por estancia y un campo de orden."],
+ ["alta","Foto de la estancia al lado del título","Salón, Comedor, Dormitorio, Pasillo, Terraza",
+  "A la derecha del título y el texto, una foto de la estancia de 316 px de alto, con las esquinas redondeadas. Solo en pantallas grandes (xl).",
+  "No hay foto: el texto ocupa todo el ancho.",
+  "<code>rugs-page.tsx</code>, líneas 153-157: span con <code>absolute top-12 right-16 h-[316px] w-[min(44%,calc(100%-924px))] xl:block</code> y <code>object-position</code> según <code>photo.focus</code>. Fotos en <code>public/alfombras/estancias/</code> (comedor-cocina, dormitorio-cama, pasillo-patio, terraza-porche) y en salón <code>/home/hero-castor-silver.webp</code>. Datos en <code>rug-rooms.ts</code> (<code>photo</code>: src, width, height, alt, focus).",
+  "Comparar con la maqueta a 1440 px de ancho: la foto ocupa la columna derecha sin pisar las fichas de estancia."],
+ ["alta","Quitar «N referencias» de las fichas de arriba","Todas las alfombras, tipologías, colores y estancias",
+  "Las fichas de tipología, color y estancia llevan solo el nombre (y la mini foto o el color). Alina pidió quitar el número el 09/11/2026 («no me encanta»).",
+  "Cada ficha lleva una segunda línea, «82 referencias», «71 referencias»…; en colores son tarjetas altas en vez de píldoras de una línea.",
+  "<code>src/presentation/rugs/components/rug-category-picker.tsx</code> (comentarios de las líneas 154 y 182). Las de color son píldoras con el círculo de color; las de tipología y estancia, la mini foto de 46 px y el nombre.",
+  "Ninguna ficha de arriba muestra un número."],
+ ["alta","Línea de sección encima del título","Tipologías, colores y estancias",
+  "Encima del título, en pequeño: «Alfombras a medida / Alfombras de lana». «Alfombras a medida» enlaza a <code>/alfombras</code>.",
+  "No está: el título va directamente bajo la cabecera.",
+  "<code>rugs-page.tsx</code>, línea 159 (<code>&lt;nav className=\"mb-5 text-[12px] font-light text-foreground/70\"&gt;</code>).",
+  "Se ve la línea y el enlace lleva al listado general."],
+ ["alta","Ficha de producto completa","Fichas de producto (ej.: Palma Nomad Chalk)",
+  "Galería de 8 fotos en dos columnas (esquina, dos de ambiente, la alfombra entera, otra esquina…). «A medida» y «Entrega rápida» como dos tarjetas con borde. «Solicitar muestra» como botón con borde. Cuatro desplegables: Recibe asesoramiento personalizado, Pasaporte de producto y trazabilidad, Recursos 3D y Envíos y devoluciones. Debajo, el bloque «Colección Palma Nomad»: título centrado, foto grande, dos columnas de texto y «Ver colección». El Pasaporte de producto, como banda beige a todo el ancho con 6 filas. «¿Eres profesional?» con la foto grande y el botón «Descubre el área privada para profesionales Rols Pro» más el enlace «¿Ya tienes cuenta activa? Accede aquí».",
+  "6 fotos. Pestañas subrayadas en vez de tarjetas. «Solicitar muestra» como enlace de texto. Solo 2 desplegables (envíos y asesoramiento). Sin el bloque de la colección. Pasaporte en una tarjeta con 4 enlaces (faltan «Acabados y opciones de confección» y «Garantía y fin de vida»). «¿Eres profesional?» en 3 columnas, con foto pequeña y sin el botón de Rols Pro.",
+  "<code>src/presentation/product-page/components/</code>: <code>rug-product-page.tsx</code> (bloque de la colección en la línea 464; profesionales en la 522), <code>rug-gallery.tsx</code>, <code>rug-configurator.tsx</code>, <code>rug-passport.tsx</code>, <code>collection-text.tsx</code>. El orden de las fotos de cada color está en <code>src/presentation/rugs/rug-models.ts</code> (<code>gallery</code>). Datos de la ficha en <code>src/presentation/product-page/rug-product-data.ts</code>.",
+  "Comparar con /alfombras/palma-nomad-chalk de la maqueta: los mismos bloques en el mismo orden."],
+ ["alta","Colección Strata","Colección Strata y diseñadores Wallace & Sewell",
+  "Portada con la foto <code>Strata_002_02.webp</code> (sillón y tinajas sobre la alfombra azul) y encima del título «Rols Editions · by Wallace & Sewell». Las 8 alfombras (01 a 08). Bajo la rejilla, el texto de la colección («Cada pieza es un testimonio del tapiz de la Tierra…»). Bloque del diseñador: «Rols Editions · Wallace & Sewell», texto, retrato en blanco y negro y los logos de premios (Red Dot e iF Gold).",
+  "Otra foto de portada y «Colección» encima del título. Faltan Strata 01 y 03 (en Shopify, también en la página del diseñador). Sin el texto y sin el bloque del diseñador con premios. Añade «PET reciclado, de botellas a tejido» (puede quedarse).",
+  "<code>src/presentation/collection/collection-pages.ts</code>, slug <code>strata</code> (líneas 127-145: <code>designer</code> con <code>awards</code>, <code>hero</code>, <code>heroPosition: center 55%</code>). Componente <code>src/presentation/collection/components/collection-page.tsx</code>.",
+  "Se ven las 8 alfombras y el bloque de Wallace & Sewell con los dos premios."],
+ ["alta","Colección Luna","Colección Luna",
+  "Portada <code>luna-iridium-pc.jpg</code>. 12 colores, cada uno con su «Desde». Bloque «Galería de la colección» con 4 fotos de proyectos y su pie. Pasaporte con 8 enlaces en dos columnas.",
+  "Otra foto de portada. 11 colores (falta Titanium) y sin el «Desde». Sin la galería. Pasaporte con 4 enlaces (faltan Aplicaciones, Certificados de producto, Garantía y fin de vida, y Proceso de fabricación y trazabilidad).",
+  "<code>collection-pages.ts</code>, slug <code>luna</code> (línea 53; <code>gallery</code> en la 65; <code>hero</code> en la 57).",
+  "Se ven Titanium, la galería y los 8 enlaces del pasaporte."],
+ ["alta","Buscador propio (sustituye a Doofinder)","Todas las páginas (la lupa de la cabecera)",
+  "La lupa abre un buscador a pantalla completa que busca en el navegador, sin servicio externo. Busca en colecciones, las 216 alfombras y páginas. Ignora tildes y mayúsculas, busca por principio de palabra, perdona una letra mal a partir de 5 letras y tiene sinónimos (outdoor → exterior…). Enseña una fila de colecciones (foto cuadrada) y otra de alfombras (esquina cuadrada, «Modelo | Color», material y «Desde»). «Ver 6 más» añade filas; las páginas solo salen si no hay productos.",
+  "La lupa abre el buscador antiguo de Shopify (server action <code>searchCatalog</code>).",
+  "<code>src/presentation/search/search-index.ts</code> (índice generado al construir), <code>src/presentation/search/site-search.tsx</code> (marcado y plantillas, montado en <code>src/presentation/layout/components/app-shell.tsx</code>), <code>public/buscador.js</code> (búsqueda y pintado), <code>public/buscador/</code> (216 miniaturas de 256 px). La lupa de <code>site-header.tsx</code> lleva <code>data-buscador-abrir</code>. Commits del 23/11/2026 en <code>mas-imagen</code>.",
+  "Buscar «strta» encuentra Strata; «palma» solo saca Palma Nomad, Icon y Rock (no Luna); «hoteles» enseña la página de hoteles."],
+ ["media","Índice de colecciones","Colecciones",
+  "El filtro empieza cerrado y a la derecha de «Filtrar» pone «38 colecciones».",
+  "El filtro sale abierto (Cualidades, Tipologías, Material) y no hay recuento.",
+  "<code>src/presentation/collection/components/collection-archive-grid.tsx</code> (recuento en las líneas 149-153, mensaje <code>archiveCount</code>).",
+  "Al entrar, el filtro está cerrado y se ve «38 colecciones»."],
+ ["media","Premios en el índice de diseñadores","Diseñadores",
+  "Bajo «Colección Strata», los logos de premios iF y Red Dot.",
+  "No salen.",
+  "<code>src/presentation/designers/designers-data.ts</code> (<code>premios</code>, líneas 60-62).",
+  "Se ven los dos logos en el bloque de Wallace & Sewell."],
+ ["media","Anterior y siguiente en la ficha de proyecto","Fichas de proyecto (ej.: Natalia Marchal)",
+  "Al final, entre dos líneas, «Proyecto anterior» y «Proyecto siguiente» con el estudio y el título de cada uno (en Natalia Marchal: Sara Andueza y Natalia Zubizarreta).",
+  "Solo un enlace centrado «Ver todos los proyectos».",
+  "<code>src/presentation/projects/components/project-page.tsx</code>, líneas 99 y siguientes.",
+  "Se puede pasar de un proyecto al siguiente sin volver al listado."],
+ ["media","Tiendas: proyectos a todo el ancho","Sector Tiendas",
+  "Con 5 proyectos, las tarjetas van en 5 columnas a todo el ancho. Los logos de marcas, como en la maqueta.",
+  "Las tarjetas tienen el tamaño de una rejilla de 6 y dejan un hueco a la derecha. Los logos van sin el cuadrito gris.",
+  "<code>src/presentation/sectors/components/sector-corta.tsx</code>, línea 245 (<code>lg:grid-cols-5</code> cuando hay 5).",
+  "No queda hueco a la derecha de los proyectos."],
+ ["media","Página de Academy","Academy",
+  "La página /academy de la maqueta: vídeos técnicos en portada, categorías, lista y masterclass.",
+  "No existe (404).",
+  "<code>src/app/[market]/(main)/academy/</code> y <code>src/presentation/academy/</code>.",
+  "La página responde y coincide con la maqueta."],
+ ["baja","Best sellers de la home","Home",
+  "Tarjetas con la alfombra sobre blanco, borde finísimo y el material entre el nombre y el precio. Enlace «Ver todas». El carrusel empieza pegado al borde izquierdo.",
+  "Caja beige redondeada, sin material, enlace «Ver todas las alfombras» y el carrusel alineado con el margen.",
+  "<code>src/presentation/home/components/home-collections.tsx</code> (líneas 234-243).",
+  "Se lee el material bajo el nombre de cada alfombra."]
+];
+const tareas = document.getElementById("tareas");
+T.forEach(([pr, t, pags, debe, ahora, donde, check]) => {
+  const d = document.createElement("article"); d.className = "tarea";
+  d.innerHTML = `<div class="t"><span class="prio ${pr}">${pr === "alta" ? "Prioridad alta" : pr === "media" ? "Prioridad media" : "Prioridad baja"}</span><h4>${t}</h4><span class="pags">${pags}</span></div>
+  <dl><dt>Debería quedar</dt><dd>${debe}</dd><dt>Ahora en Vercel</dt><dd>${ahora}</dd><dt>En la maqueta</dt><dd>${donde}</dd><dt>Cómo comprobarlo</dt><dd>${check}</dd></dl>`;
+  tareas.appendChild(d);
+});
+</script>
+
+</body>
+</html>
