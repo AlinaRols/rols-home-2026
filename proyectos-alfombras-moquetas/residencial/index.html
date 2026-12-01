@@ -9177,6 +9177,9 @@ body{font-family:var(--font-sans)}</style><meta charSet="utf-8"/><meta name="vie
       var res = [];
       var hayBuenos = false;
       preparado.forEach(function (p) {
+        // Sin colecciones (Alina, 01/12/2026: "mejor que salgan solo las
+        // alfombras").
+        if (p.e.k === "c") return;
         var total = 0, peor = 3;
         for (var g = 0; g < grupos.length; g++) {
           var enTodo = mejor(grupos[g], p.todo);
