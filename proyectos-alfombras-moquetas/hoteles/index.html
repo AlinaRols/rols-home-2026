@@ -9260,7 +9260,9 @@ body{font-family:var(--font-sans)}</style><meta charSet="utf-8"/><meta name="vie
         var grupo = raiz.querySelector('[data-grupo="' + k + '"]');
         var lista = grupo.querySelector("[data-lista]");
         var suyos = r.lista.filter(function (e) { return e.k === k && (k !== "p" || !hayProducto); });
-        var tope = k === "a" ? limites.a + extraAlfombras : limites[k];
+        // Alfombras: todas, y se baja con el scroll (Alina, 01/12/2026: "haz
+        // que salgan todas y se pueda scrollear").
+        var tope = k === "a" ? suyos.length : limites[k];
         lista.textContent = "";
         suyos.slice(0, tope).forEach(function (e) { lista.appendChild(ficha(e, r.qs)); });
         grupo.hidden = !suyos.length;
